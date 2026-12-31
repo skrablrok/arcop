@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="sl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Čiščenje z dronom na višini | Drone Cleaning Solutions</title>
+  <meta name="description" content="Čiščenje fasad, streh, sončnih elektrarn in industrijskih objektov z dronom. ARCOP CLS iz Kopra, v čiščenju od leta 2000. Slovenija in Italija.">
+  <meta name="theme-color" content="#070d1a">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <!-- 3D model -->
+  <link rel="preconnect" href="https://ajax.googleapis.com" crossorigin>
+  <link rel="preload" href="models/cleaning-drone-v2.glb" as="fetch" type="model/gltf-binary" crossorigin>
+  <link rel="preload" href="https://www.gstatic.com/draco/versioned/decoders/1.5.6/draco_wasm_wrapper.js" as="fetch" crossorigin>
+  <link rel="preload" href="https://www.gstatic.com/draco/versioned/decoders/1.5.6/draco_decoder.wasm" as="fetch" crossorigin>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Drone Cleaning Solutions",
+    "legalName": "ARCOP CLS, čiščenje in druge storitve, d.o.o.",
+    "description": "Čiščenje fasad, streh, sončnih elektrarn in industrijskih objektov z dronom ter čiščenje poslovnih prostorov.",
+    "telephone": "+386 41 739 109",
+    "email": "arcopkoper@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Razgledna ulica 26",
+      "postalCode": "6000",
+      "addressLocality": "Koper",
+      "addressCountry": "SI"
+    },
+    "areaServed": [
+      { "@type": "Country", "name": "Slovenija" },
+      { "@type": "Country", "name": "Italija" }
+    ],
+    "openingHours": "Mo-Fr 08:00-17:00",
+    "foundingDate": "2015",
+    "vatID": "SI13626469",
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Storitve",
+      "itemListElement": [
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Čiščenje fasad z dronom" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Čiščenje streh z dronom" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Čiščenje sončnih elektrarn z dronom" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Industrijsko čiščenje z dronom" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Čiščenje poslovnih prostorov" } }
+      ]
+    }
+  }
+  </script>
+</head>
+<body>
+
+<!-- ikone -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-drone" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="10" cy="7" rx="8" ry="2.2"/><ellipse cx="54" cy="7" rx="8" ry="2.2"/>
+      <path d="M10 9v4h44V9"/><path d="M10 13l12 6M54 13l-12 6"/>
+      <rect x="22" y="15" width="20" height="9" rx="4"/>
+      <circle cx="32" cy="31" r="6"/><circle cx="32" cy="31" r="2" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="16" cy="16" r="12"/><path d="M16 9v7l5 3"/><path d="M16 4v2M16 26v2M4 16h2M26 16h2"/></symbol>
+    <symbol id="i-building" viewBox="4 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 28h22M8 28V7l9-3v24M17 10h7v18"/><path d="M11 9h3M11 13h3M11 17h3M11 21h3M20 14h1.5M20 18h1.5M20 22h1.5"/></symbol>
+    <symbol id="i-solar" viewBox="3 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22l4-12h20l-4 12z"/><path d="M14 10l-2 12M21 10l-2 12M6 16h20"/><path d="M14 22v5M10 27h8"/></symbol>
+    <symbol id="i-roof" viewBox="2 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17.5L16 6l13 11.5"/><path d="M7.5 14v12h17V14"/></symbol>
+    <symbol id="i-factory" viewBox="1 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 28V14l7 4v-4l7 4v-4l7 4V5h3v23z"/><path d="M8 23h2M14 23h2M20 23h2"/><path d="M2 28h28"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A17 17 0 013 5a2 2 0 012-2z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l.5-4H14V8.6c0-.4.3-.6.7-.6z"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-tt" viewBox="0 0 24 24" fill="currentColor"><path d="M16 3c.4 2.4 1.9 4 4.5 4.2v3.4c-1.6 0-3.1-.5-4.4-1.3V16a6 6 0 11-6-6c.3 0 .7 0 1 .1v3.5a2.6 2.6 0 101.6 2.4V3z"/></symbol>
+    <symbol id="i-yt" viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2a3 3 0 00-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 002 8.2 31 31 0 001.6 12c0 1.3.1 2.6.4 3.8a3 3 0 002.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 002.1-2.1c.3-1.2.4-2.5.4-3.8s-.1-2.6-.4-3.8zM10 15.2V8.8l5.2 3.2z"/></symbol>
+    <symbol id="i-in" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h3.6v11H4zM5.8 3.5a2 2 0 110 4.1 2 2 0 010-4.1zM9.8 9h3.4v1.5c.5-.9 1.7-1.8 3.5-1.8 3.7 0 4.3 2.4 4.3 5.5V20h-3.6v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V20H9.8z"/></symbol>
+    <symbol id="i-helmet" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h24v3H4z"/><path d="M7 21v-3a9 9 0 016-8.5M25 21v-3a9 9 0 00-6-8.5"/><path d="M13 15V6.5h6V15"/></symbol>
+    <symbol id="i-ladder" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4v24M22 4v24M10 9h12M10 16h12M10 23h12"/><path d="M4 26L28 6"/></symbol>
+    <symbol id="i-checklist" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7H7v21h18V7h-5"/><path d="M12 4.5h8v5h-8z"/><path d="M11.5 15h9M11.5 19h9M11.5 23h5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h22v20H5zM5 13h22M11 4v5M21 4v5"/><path d="M10 18h3M19 18h3M10 22.5h3M19 22.5h3"/></symbol>
+  </defs>
+</svg>
+
+<!-- glava -->
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a href="#top" class="logo" aria-label="Drone Cleaning Solutions – domov">
+      <span class="logo-mark"><svg><use href="#i-drone"/></svg></span>
+      <span class="logo-text"><strong>DRONE</strong> <small>CLEANING <em>SOLUTIONS</em></small></span>
+    </a>
+
+    <nav class="main-nav" id="mainNav" aria-label="Glavna navigacija">
+      <a href="#top" class="active" aria-current="page">Domov</a>
+      <a href="storitve.html">Storitve</a>
+      <a href="prednosti.html">Prednosti</a>
+      <a href="postopek.html">Postopek</a>
+      <a href="arcop-cls.html">ARCOP CLS</a>
+      <a href="o-nas.html">O&nbsp;nas</a>
+      <a href="#kontakt">Kontakt</a>
+      <a href="#kontakt" class="btn btn-yellow nav-cta-mobile">Pridobite ponudbo <svg><use href="#i-arrow"/></svg></a>
+    </nav>
+
+    <a href="#kontakt" class="btn btn-yellow header-cta">Pridobite ponudbo <svg><use href="#i-arrow"/></svg></a>
+    <button type="button" class="burger" id="burger" aria-label="Odpri meni" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<!-- naslovnica -->
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="facade"></div>
+    <div class="hero-glow"></div>
+  </div>
+
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">ARCOP CLS, čistilno podjetje iz Kopra</p>
+      <h1>Profesionalno<br>čiščenje<br><span class="blue">z&nbsp;dronom<br>na višini</span></h1>
+      <p class="lead">Čistimo fasade, strehe, sončne elektrarne in industrijske objekte. Dron doseže površine, do katerih je s&nbsp;tal ali z&nbsp;lestvijo težko priti.</p>
+      <div class="hero-actions">
+        <a href="#kontakt" class="btn btn-yellow">Pridobite ponudbo <svg><use href="#i-arrow"/></svg></a>
+        <a href="storitve.html" class="btn btn-outline">Naše storitve <svg><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+
+    <div class="hero-drone">
+      <div class="drone-stage">
+      <!-- slika, dokler se model ne naloži -->
+      <img class="drone-poster" src="models/cleaning-drone-poster.webp" width="1200" height="960" alt="" fetchpriority="high" decoding="async">
+      <model-viewer id="heroDrone" tabindex="-1"
+        src="models/cleaning-drone-v2.glb"
+        alt="3D model čistilnega drona"
+        autoplay animation-name="HoverClean"
+        auto-rotate-delay="0" rotation-per-second="14deg"
+        interaction-prompt="none"
+        camera-orbit="35deg 72deg 80%" field-of-view="26deg"
+        environment-image="neutral" exposure="1.25"
+        shadow-intensity="0" loading="eager" reveal="auto">
+      </model-viewer>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <ul class="hero-features">
+      <li><svg><use href="#i-helmet"/></svg>Manj dela na&nbsp;višini</li>
+      <li><svg><use href="#i-ladder"/></svg>Manj odrov in&nbsp;ploščadi</li>
+      <li><svg><use href="#i-checklist"/></svg>Ogled pred&nbsp;čiščenjem</li>
+      <li><svg><use href="#i-calendar"/></svg>V&nbsp;čiščenju od&nbsp;leta&nbsp;2000</li>
+      <li><svg><use href="#i-pin"/></svg>Slovenija in&nbsp;Italija</li>
+    </ul>
+  </div>
+</section>
+
+<section class="statement" aria-label="Predstavitev">
+  <div class="container">
+    <p class="statement-text" data-scroll-words>Dron na površino nanese čistilo in jo nato spere z&nbsp;vodo. Čistilo in tlak vode izberemo glede na material in stopnjo umazanosti, <span class="yellow">upravljavec pa ostane na&nbsp;tleh.</span></p>
+  </div>
+</section>
+
+<!-- storitve -->
+<section class="section services" id="storitve">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title">Naše <span class="blue">storitve</span></h2>
+      <a href="storitve.html" class="text-link">Vse storitve <svg><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="service-grid">
+      <a class="service-card" href="storitve.html#fasade">
+        <div class="service-head"><svg><use href="#i-building"/></svg><h3>Čiščenje fasad</h3></div>
+        <div class="service-media"><img src="img/fasade.webp" width="1200" height="900" alt="Fasada večstanovanjske stavbe z balkoni" loading="lazy" decoding="async"></div>
+      </a>
+      <a class="service-card" href="storitve.html#strehe">
+        <div class="service-head"><svg><use href="#i-roof"/></svg><h3>Čiščenje streh</h3></div>
+        <div class="service-media"><img src="img/strehe.webp" width="1200" height="900" alt="Opečna streha z mahom med strešniki" loading="lazy" decoding="async"></div>
+      </a>
+      <a class="service-card" href="storitve.html#soncne-elektrarne">
+        <div class="service-head"><svg><use href="#i-solar"/></svg><h3>Čiščenje sončnih elektrarn</h3></div>
+        <div class="service-media"><img src="img/soncne-elektrarne.webp" width="1200" height="900" alt="Sončni paneli na strehi industrijske stavbe" loading="lazy" decoding="async"></div>
+      </a>
+      <a class="service-card" href="storitve.html#industrijsko-ciscenje">
+        <div class="service-head"><svg><use href="#i-factory"/></svg><h3>Industrijsko čiščenje</h3></div>
+        <div class="service-media"><img src="img/industrija.webp" width="1200" height="900" alt="Industrijska hala in jekleni silosi" loading="lazy" decoding="async"></div>
+      </a>
+      <a class="service-card" href="storitve.html#druge-povrsine">
+        <div class="service-head"><svg><use href="#i-drone"/></svg><h3>Čiščenje drugih težko dostopnih površin</h3></div>
+        <div class="service-media"><img src="img/tezko-dostopne-povrsine.webp" width="1200" height="900" alt="Visoka steklena stolpnica" loading="lazy" decoding="async"></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- podstrani -->
+<section class="section overview" aria-label="Več o čiščenju z dronom">
+  <div class="container">
+    <ul class="page-links">
+      <li><a href="prednosti.html"><h2>Zakaj dron?</h2><p>Manj dela na višini, manj odrov in prihranek časa.</p><svg><use href="#i-arrow"/></svg></a></li>
+      <li><a href="postopek.html"><h2>Kako poteka čiščenje?</h2><p>Ogled, priprava, čiščenje in končni pregled.</p><svg><use href="#i-arrow"/></svg></a></li>
+      <li><a href="arcop-cls.html"><h2>ARCOP CLS</h2><p>Čiščenje pisarn, skladišč in hal ter generalno čiščenje.</p><svg><use href="#i-arrow"/></svg></a></li>
+      <li><a href="o-nas.html"><h2>O&nbsp;nas</h2><p>V&nbsp;čiščenju od leta 2000, od nedavnega tudi z&nbsp;dronom.</p><svg><use href="#i-arrow"/></svg></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- kontakt -->
+<section class="section contact-wrap" id="kontakt">
+  <div class="container contact-grid">
+    <div class="contact-info">
+      <h2 class="section-title">Potrebujete čiščenje <span class="blue">na&nbsp;višini?</span></h2>
+      <p class="section-sub">Ponudbo pripravimo glede na velikost objekta, vrsto površine, stopnjo umazanosti in zahtevnost čiščenja. V&nbsp;sporočilu navedite lokacijo in približno velikost, e-pošti pa lahko dodate tudi fotografijo.</p>
+      <ul class="contact-list">
+        <li><svg><use href="#i-phone"/></svg><a href="tel:+38641739109">+386 41 739 109</a></li>
+        <li><svg><use href="#i-mail"/></svg><a href="mailto:arcopkoper@gmail.com">arcopkoper@gmail.com</a></li>
+        <li><svg><use href="#i-pin"/></svg><span><a href="https://www.google.com/maps/search/?api=1&amp;query=Razgledna%20ulica%2026%2C%206000%20Koper" target="_blank" rel="noopener">Razgledna ulica 26, 6000 Koper</a><small>Območje delovanja: Slovenija in Italija</small></span></li>
+        <li><svg><use href="#i-clock"/></svg><span>Ponedeljek–petek, 8.00–17.00</span></li>
+      </ul>
+    </div>
+
+    <form class="contact-form" id="povprasevanje" novalidate>
+      <div class="field">
+        <label for="f-name">Ime in priimek</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required>
+        <span class="err" aria-live="polite"></span>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="f-email">E-pošta</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required>
+          <span class="err" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label for="f-phone">Telefon <i>(neobvezno)</i></label>
+          <input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="npr. 040 123 456">
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-service">Storitev</label>
+        <select id="f-service" name="service">
+          <optgroup label="Čiščenje z dronom">
+            <option data-key="fasade">Čiščenje fasad</option>
+            <option data-key="strehe">Čiščenje streh</option>
+            <option data-key="soncne-elektrarne">Čiščenje sončnih elektrarn</option>
+            <option data-key="industrijsko-ciscenje">Industrijsko čiščenje</option>
+            <option data-key="druge-povrsine">Druge težko dostopne površine</option>
+          </optgroup>
+          <optgroup label="Ostale storitve ARCOP CLS">
+            <option data-key="poslovni-prostori">Čiščenje poslovnih prostorov</option>
+            <option data-key="generalno-ciscenje">Generalno čiščenje</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-msg">Sporočilo</label>
+        <textarea id="f-msg" name="message" rows="4" required placeholder="Lokacija in velikost objekta, vrsta površine, stopnja umazanosti …"></textarea>
+        <span class="err" aria-live="polite"></span>
+      </div>
+      <button type="submit" class="btn btn-yellow btn-block">Pošljite povpraševanje</button>
+      <p class="form-note" id="formNote" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- noga -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a href="#top" class="logo" aria-label="Drone Cleaning Solutions – na vrh strani">
+      <span class="logo-mark"><svg><use href="#i-drone"/></svg></span>
+      <span class="logo-text"><strong>DRONE</strong> <small>CLEANING <em>SOLUTIONS</em></small></span>
+    </a>
+    <div class="footer-company">
+      <p class="footer-tag">Čiščenje z&nbsp;dronom in čiščenje poslovnih prostorov</p>
+      <p class="copy">ARCOP CLS, čiščenje in druge storitve, d.o.o.<br>Matična št.: 6770274000 · ID za DDV: SI13626469</p>
+      <p class="copy">© <span id="year">2026</span> ARCOP CLS, d.o.o. · Slike objektov so simbolične<span class="credit">by <a href="https://skrablweb.si/" target="_blank" rel="noopener">Skrablweb</a></span></p>
+    </div>
+    <nav class="footer-nav" aria-label="Strani">
+      <a href="storitve.html">Storitve</a>
+      <a href="prednosti.html">Prednosti</a>
+      <a href="postopek.html">Postopek</a>
+      <a href="arcop-cls.html">ARCOP CLS</a>
+      <a href="o-nas.html">O&nbsp;nas</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <!-- družbena omrežja
+    <div class="social">
+      <a href="#" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a>
+      <a href="#" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+      <a href="#" aria-label="TikTok"><svg><use href="#i-tt"/></svg></a>
+      <a href="#" aria-label="YouTube"><svg><use href="#i-yt"/></svg></a>
+      <a href="#" aria-label="LinkedIn"><svg><use href="#i-in"/></svg></a>
+    </div>
+    -->
+  </div>
+  <div class="info-bar">
+    <div class="container info-inner">
+      <div><svg><use href="#i-pin"/></svg><p><b>Naslov</b>Razgledna ulica 26, 6000 Koper</p></div>
+      <div><svg><use href="#i-clock"/></svg><p><b>Delovni čas</b>Ponedeljek–petek, 8.00–17.00</p></div>
+      <div><svg><use href="#i-phone"/></svg><p><b>Telefon</b><a href="tel:+38641739109">+386 41 739 109</a></p></div>
+      <div><svg><use href="#i-mail"/></svg><p><b>E-pošta</b><a href="mailto:arcopkoper@gmail.com">arcopkoper@gmail.com</a></p></div>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
