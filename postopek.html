@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="styles.css">
   <!-- 3D model -->
   <link rel="preconnect" href="https://ajax.googleapis.com" crossorigin>
-  <link rel="preload" href="models/cleaning-drone-v2.glb" as="fetch" type="model/gltf-binary" crossorigin>
+  <link rel="preload" href="models/cleaning-drone-v3.glb" as="fetch" type="model/gltf-binary" crossorigin>
   <link rel="preload" href="https://www.gstatic.com/draco/versioned/decoders/1.5.6/draco_wasm_wrapper.js" as="fetch" crossorigin>
   <link rel="preload" href="https://www.gstatic.com/draco/versioned/decoders/1.5.6/draco_decoder.wasm" as="fetch" crossorigin>
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
@@ -77,11 +77,10 @@
   <div class="container equipment-inner">
     <div class="equipment-visual">
       <model-viewer id="equipDrone" tabindex="-1"
-        src="models/cleaning-drone-v2.glb"
+        src="models/cleaning-drone-v3.glb"
         alt="3D model čistilnega drona"
-        camera-orbit="-35deg 70deg 72%" field-of-view="26deg"
-        environment-image="neutral" exposure="1.25"
-        shadow-intensity="1" shadow-softness="1"
+        orientation="0deg 0deg 70deg" camera-orbit="35deg 74deg 2.65m" camera-target="0m -0.15m 0m" field-of-view="24deg"
+        environment-image="models/studio.hdr" exposure="1.35"
         interaction-prompt="none" loading="eager" reveal="auto">
       </model-viewer>
       <p class="equipment-caption">3D-prikaz čistilnega drona. Dejanska oprema se lahko razlikuje.</p>

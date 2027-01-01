@@ -140,13 +140,14 @@ b { font-weight: 600; }
 
 .hero-drone { position: relative; align-self: stretch; min-height: 480px; }
 .drone-stage {
-  position: absolute; inset: -40px -60px -20px -40px; container-type: size; pointer-events: none;
+  position: absolute; inset: -50% -60% -50% calc(-60% + 10vw - 110px); margin: auto; width: min(68vw - 175px, 146%); aspect-ratio: 804 / 646;
+  container-type: size; pointer-events: none;
   filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .55));
   animation: hover 6s ease-in-out infinite;
 }
 .drone-poster {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-  height: min(100cqh, 100cqw); width: auto; max-width: none; transition: opacity .25s .3s;
+  height: 100cqh; width: auto; max-width: none; transition: opacity .25s .3s;
 }
 .drone-stage.ready .drone-poster { opacity: 0; }
 .hero-drone model-viewer {
@@ -156,6 +157,7 @@ b { font-weight: 600; }
   opacity: 0; transition: opacity .35s linear;
 }
 .hero-drone model-viewer.loaded { opacity: 1; }
+.drone-poster, .hero-drone model-viewer { -webkit-mask-image: linear-gradient(#000 88%, transparent 98%); mask-image: linear-gradient(#000 88%, transparent 98%); }
 @keyframes hover { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-14px) rotate(.5deg); } }
 
 .hero-features {
@@ -463,7 +465,7 @@ b { font-weight: 600; }
   .hero { padding-top: 40px; }
   .hero-inner { grid-template-columns: 1fr; min-height: 0; }
   .hero-drone { order: -1; width: 100%; max-width: 520px; min-height: 0; aspect-ratio: 4 / 3; margin: 0 auto -10px; }
-  .drone-stage { inset: 0; }
+  .drone-stage { inset: -10% -20%; width: 108%; aspect-ratio: 4 / 3; }
   .hero-glow { background: linear-gradient(0deg, var(--navy-950) 10%, rgba(5, 10, 20, .75) 55%, rgba(5, 10, 20, .4)), rgba(13, 40, 90, .35); }
   .hero-features { grid-template-columns: repeat(3, 1fr); row-gap: 20px; }
   .hero-features li { justify-content: flex-start; }

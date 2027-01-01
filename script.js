@@ -113,8 +113,8 @@
       facade.style.transform = `translate3d(0, ${y * 0.35}px, 0) scale(1.08)`;
       heroDroneWrap.style.transform = `translate3d(${p * -40}px, ${y * -0.1}px, 0) scale(${1 + p * 0.12})`;
       if (mv) {
-        const phi = Math.round(72 - p * 24);
-        if (phi !== lastPhi) { mv.cameraOrbit = `35deg ${phi}deg 80%`; lastPhi = phi; }
+        const phi = Math.round(74 - p * 24);
+        if (phi !== lastPhi) { mv.cameraOrbit = `35deg ${phi}deg 2.65m`; lastPhi = phi; }
       }
     };
     addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
