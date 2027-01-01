@@ -169,10 +169,19 @@
   const clip = $('.gear-media video');
   if (clip) {
     let wanted = !reduceMotion && !(navigator.connection && navigator.connection.saveData), inView = false;
+    // iPhone z varčevanjem baterije videa ne spusti, isti posnetek pa pokaže kot gibljivo sliko
+    const still = $('.gear-media img');
+    const asPicture = () => {
+      if (!window.GestureEvent || still.dataset.clip) return;
+      const photo = still.src;
+      still.dataset.clip = '1';
+      still.onerror = () => { still.onerror = null; still.src = photo; };
+      still.src = $$('source', clip).find(s => !s.media || matchMedia(s.media).matches).src;
+    };
     const start = () => {
       if (!wanted || !inView || !clip.paused) return;
       const p = clip.play();
-      if (p) p.catch(() => {});
+      if (p) p.catch(e => { if (e.name !== 'AbortError') asPicture(); });
     };
     clip.muted = true;
     // malo prej se začne nalagati, da takoj steče
