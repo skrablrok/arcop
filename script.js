@@ -167,12 +167,26 @@
 
   // video pri opremi: teče, dokler je na zaslonu
   const clip = $('.gear-media video');
-  if (clip && !reduceMotion && !(navigator.connection && navigator.connection.saveData)) {
-    new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) { clip.pause(); return; }
+  if (clip) {
+    let wanted = !reduceMotion && !(navigator.connection && navigator.connection.saveData), inView = false;
+    const start = () => {
+      if (!wanted || !inView || !clip.paused) return;
       const p = clip.play();
       if (p) p.catch(() => {});
+    };
+    clip.muted = true;
+    // malo prej se začne nalagati, da takoj steče
+    if (wanted) new IntersectionObserver((list, io) => {
+      if (list.some(e => e.isIntersecting)) { clip.preload = 'auto'; io.disconnect(); }
+    }, { rootMargin: '100% 0px' }).observe(clip);
+    new IntersectionObserver(list => {
+      inView = list[list.length - 1].isIntersecting;
+      if (inView) start(); else clip.pause();
     }, { threshold: 0.2 }).observe(clip);
+    // če ga telefon ne spusti sam (varčevanje baterije, manj gibanja), steče ob dotiku
+    clip.addEventListener('click', () => { wanted = true; start(); });
+    ['touchend', 'click', 'keydown', 'pageshow'].forEach(type => addEventListener(type, start, { passive: true }));
+    document.addEventListener('visibilitychange', start);
   }
 
   // leto
