@@ -167,20 +167,12 @@
 
   // video pri opremi: teče, dokler je na zaslonu
   const clip = $('.gear-media video');
-  if (clip) {
-    const btn = $('.clip-toggle'), icon = $('.clip-toggle use');
-    const saveData = navigator.connection && navigator.connection.saveData;
-    let wanted = !reduceMotion && !saveData;
-    const play = () => { const p = clip.play(); if (p) p.catch(() => {}); };
-    const sync = () => {
-      icon.setAttribute('href', clip.paused ? '#i-play' : '#i-pause');
-      btn.setAttribute('aria-label', clip.paused ? 'Predvajaj video' : 'Ustavi video');
-    };
-    clip.addEventListener('play', sync);
-    clip.addEventListener('pause', sync);
-    btn.addEventListener('click', () => { wanted = clip.paused; if (wanted) play(); else clip.pause(); });
-    btn.hidden = false;
-    new IntersectionObserver(([e]) => { if (!e.isIntersecting) clip.pause(); else if (wanted) play(); }, { threshold: 0.2 }).observe(clip);
+  if (clip && !reduceMotion && !(navigator.connection && navigator.connection.saveData)) {
+    new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) { clip.pause(); return; }
+      const p = clip.play();
+      if (p) p.catch(() => {});
+    }, { threshold: 0.2 }).observe(clip);
   }
 
   // leto
