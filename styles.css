@@ -228,6 +228,14 @@ b { font-weight: 600; }
 .service-media { display: block; position: relative; aspect-ratio: 4 / 3.4; overflow: hidden; }
 .service-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
+/* zakaj dron */
+.why { background: var(--navy-850); }
+.why-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
+.why-grid li { padding-top: 20px; border-top: 1px solid var(--line-strong); }
+.why-grid svg { width: 40px; height: 40px; margin-bottom: 16px; color: var(--yellow); }
+.why-grid h3 { font-size: 17px; letter-spacing: .04em; line-height: 1.15; margin-bottom: 8px; }
+.why-grid p { margin: 0; line-height: 1.55; color: var(--soft); }
+
 /* povezave na podstrani */
 .overview { background: var(--navy-850); border-top: 1px solid var(--line); }
 .page-links { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
@@ -315,9 +323,9 @@ b { font-weight: 600; }
 .prep { background: var(--navy-850); }
 .prep-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
 
-/* pred in po: img (po), img.ba-before (pred), .ba-handle, input[type=range] */
-.ba-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.ba { position: relative; aspect-ratio: 3 / 2; overflow: hidden; user-select: none; }
+/* pred in po */
+.ba-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.ba { --pos: 50%; position: relative; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--line); user-select: none; }
 .ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .ba-before { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
 .ba-handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; background: var(--yellow); transform: translateX(-1px); pointer-events: none; }
@@ -326,7 +334,12 @@ b { font-weight: 600; }
   width: 36px; height: 36px; border-radius: 50%; background: var(--yellow); color: #000;
   font: 700 16px/36px var(--ff-head); text-align: center; letter-spacing: 2px;
 }
-.ba input[type="range"] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.ba input[type="range"] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+@media (pointer: coarse) {
+  .ba input[type="range"] { -webkit-appearance: none; appearance: none; background: none; }
+  .ba input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 44px; height: 600px; }
+  .ba input[type="range"]::-moz-range-thumb { width: 44px; height: 600px; border: 0; }
+}
 .ba input[type="range"]:focus-visible ~ .ba-handle::after, .ba:focus-within .ba-handle::after { outline: 2px solid #fff; outline-offset: 2px; }
 .ba-tag { position: absolute; top: 10px; z-index: 2; font-family: var(--ff-head); font-weight: 700; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; padding: 2px 8px; pointer-events: none; }
 .ba-tag-l { left: 10px; background: var(--yellow); color: #000; }
@@ -439,6 +452,8 @@ b { font-weight: 600; }
   .service-card { grid-column: span 2; }
   .service-card:nth-child(n+4) { grid-column: span 3; }
   .service-card:nth-child(n+4) .service-media { aspect-ratio: 16 / 9; }
+  .why-grid { grid-template-columns: repeat(3, 1fr); row-gap: 40px; }
+  .ba-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .contact-grid, .service-row, .when-grid, .prep-grid, .about { gap: 40px; }
   .benefits { column-gap: 40px; }
   .facts { grid-template-columns: 1fr; }
@@ -501,6 +516,8 @@ b { font-weight: 600; }
   .service-card:last-child { grid-column: 1 / -1; }
   .service-card:last-child .service-media { aspect-ratio: 21 / 9; }
   .service-head { padding: 18px 10px 14px; }
+  .why .section-head { flex-wrap: wrap; gap: 16px 24px; }
+  .why-grid { grid-template-columns: repeat(2, 1fr); gap: 32px 16px; }
   .ba-grid { grid-template-columns: 1fr; }
   .contact-form { padding: 24px 18px 20px; }
   .section-head { margin-bottom: 32px; }
@@ -541,6 +558,7 @@ b { font-weight: 600; }
   .service-head svg { flex-shrink: 0; margin: 0; width: 32px; height: 32px; }
   .service-media, .service-card:nth-child(n) .service-media { width: 32%; flex-shrink: 0; aspect-ratio: auto; }
   .hero h1 { font-size: clamp(34px, 11vw, 40px); }
+  .why-grid { grid-template-columns: 1fr; gap: 24px; }
 }
 
 /* veliki zasloni */
