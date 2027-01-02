@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pulizia con drone in quota | Drone Cleaning Solutions</title>
+  <meta name="description" content="Pulizia con drone di facciate, tetti, impianti fotovoltaici ed edifici industriali. ARCOP CLS di Capodistria, nel settore delle pulizie dal 2000.">
+  <link rel="alternate" hreflang="sl" href="https://skrablrok.github.io/arcop/">
+  <link rel="alternate" hreflang="it" href="https://skrablrok.github.io/arcop/it/">
+  <link rel="alternate" hreflang="en" href="https://skrablrok.github.io/arcop/en/">
+  <link rel="alternate" hreflang="x-default" href="https://skrablrok.github.io/arcop/en/">
+  <meta name="theme-color" content="#070d1a">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=4">
+  <!-- 3D model -->
+  <link rel="preconnect" href="https://ajax.googleapis.com" crossorigin>
+  <link rel="preload" href="../models/cleaning-drone-v3.glb" as="fetch" type="model/gltf-binary" crossorigin>
+  <link rel="preload" href="https://www.gstatic.com/draco/versioned/decoders/1.5.6/draco_wasm_wrapper.js" as="fetch" crossorigin>
+  <link rel="preload" href="https://www.gstatic.com/draco/versioned/decoders/1.5.6/draco_decoder.wasm" as="fetch" crossorigin>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Drone Cleaning Solutions",
+    "legalName": "ARCOP CLS, čiščenje in druge storitve, d.o.o.",
+    "description": "Pulizia con drone di facciate, tetti, impianti fotovoltaici ed edifici industriali, oltre alla pulizia di uffici e locali aziendali.",
+    "telephone": "+386 41 739 109",
+    "email": "arcopkoper@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Razgledna ulica 26",
+      "postalCode": "6000",
+      "addressLocality": "Koper",
+      "addressCountry": "SI"
+    },
+    "areaServed": [
+      { "@type": "Country", "name": "Slovenia" },
+      { "@type": "Country", "name": "Italia" }
+    ],
+    "openingHours": "Mo-Fr 08:00-17:00",
+    "foundingDate": "2015",
+    "vatID": "SI13626469",
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Servizi",
+      "itemListElement": [
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Pulizia di facciate con drone" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Pulizia di tetti con drone" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Pulizia di impianti fotovoltaici con drone" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Pulizia industriale con drone" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Pulizia di uffici e locali aziendali" } }
+      ]
+    }
+  }
+  </script>
+</head>
+<body>
+
+<!-- ikone -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-drone" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="10" cy="7" rx="8" ry="2.2"/><ellipse cx="54" cy="7" rx="8" ry="2.2"/>
+      <path d="M10 9v4h44V9"/><path d="M10 13l12 6M54 13l-12 6"/>
+      <rect x="22" y="15" width="20" height="9" rx="4"/>
+      <circle cx="32" cy="31" r="6"/><circle cx="32" cy="31" r="2" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="16" cy="16" r="12"/><path d="M16 9v7l5 3"/><path d="M16 4v2M16 26v2M4 16h2M26 16h2"/></symbol>
+    <symbol id="i-building" viewBox="4 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 28h22M8 28V7l9-3v24M17 10h7v18"/><path d="M11 9h3M11 13h3M11 17h3M11 21h3M20 14h1.5M20 18h1.5M20 22h1.5"/></symbol>
+    <symbol id="i-solar" viewBox="3 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22l4-12h20l-4 12z"/><path d="M14 10l-2 12M21 10l-2 12M6 16h20"/><path d="M14 22v5M10 27h8"/></symbol>
+    <symbol id="i-roof" viewBox="2 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17.5L16 6l13 11.5"/><path d="M7.5 14v12h17V14"/></symbol>
+    <symbol id="i-factory" viewBox="1 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 28V14l7 4v-4l7 4v-4l7 4V5h3v23z"/><path d="M8 23h2M14 23h2M20 23h2"/><path d="M2 28h28"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A17 17 0 013 5a2 2 0 012-2z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l.5-4H14V8.6c0-.4.3-.6.7-.6z"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-tt" viewBox="0 0 24 24" fill="currentColor"><path d="M16 3c.4 2.4 1.9 4 4.5 4.2v3.4c-1.6 0-3.1-.5-4.4-1.3V16a6 6 0 11-6-6c.3 0 .7 0 1 .1v3.5a2.6 2.6 0 101.6 2.4V3z"/></symbol>
+    <symbol id="i-yt" viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2a3 3 0 00-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 002 8.2 31 31 0 001.6 12c0 1.3.1 2.6.4 3.8a3 3 0 002.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 002.1-2.1c.3-1.2.4-2.5.4-3.8s-.1-2.6-.4-3.8zM10 15.2V8.8l5.2 3.2z"/></symbol>
+    <symbol id="i-in" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h3.6v11H4zM5.8 3.5a2 2 0 110 4.1 2 2 0 010-4.1zM9.8 9h3.4v1.5c.5-.9 1.7-1.8 3.5-1.8 3.7 0 4.3 2.4 4.3 5.5V20h-3.6v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V20H9.8z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l10 4v8c0 7-4.5 11.5-10 14C10.5 26.5 6 22 6 15V7l10-4z"/><path d="M11.5 16l3.2 3.2L21 13"/></symbol>
+    <symbol id="i-target" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="15" cy="17" r="11"/><circle cx="15" cy="17" r="6.5"/><circle cx="15" cy="17" r="2" fill="currentColor"/><path d="M15 17L27 5M23 5h4v4"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3.5c4.6 6.2 8.5 10.8 8.5 16a8.5 8.5 0 0 1-17 0c0-5.2 3.9-9.8 8.5-16z"/><path d="M11.8 20.2a4.3 4.3 0 0 0 4.2 4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></symbol>
+    <symbol id="i-helmet" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h24v3H4z"/><path d="M7 21v-3a9 9 0 016-8.5M25 21v-3a9 9 0 00-6-8.5"/><path d="M13 15V6.5h6V15"/></symbol>
+    <symbol id="i-ladder" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4v24M22 4v24M10 9h12M10 16h12M10 23h12"/><path d="M4 26L28 6"/></symbol>
+    <symbol id="i-checklist" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7H7v21h18V7h-5"/><path d="M12 4.5h8v5h-8z"/><path d="M11.5 15h9M11.5 19h9M11.5 23h5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h22v20H5zM5 13h22M11 4v5M21 4v5"/><path d="M10 18h3M19 18h3M10 22.5h3M19 22.5h3"/></symbol>
+  </defs>
+</svg>
+
+<!-- glava -->
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a href="#top" class="logo" aria-label="Drone Cleaning Solutions – home">
+      <span class="logo-mark"><svg><use href="#i-drone"/></svg></span>
+      <span class="logo-text"><strong>DRONE</strong> <small>CLEANING <em>SOLUTIONS</em></small></span>
+    </a>
+
+    <nav class="main-nav" id="mainNav" aria-label="Navigazione principale">
+      <a href="#top" class="active" aria-current="page">Home</a>
+      <a href="servizi.html">Servizi</a>
+      <a href="vantaggi.html">Vantaggi</a>
+      <a href="metodo.html">Metodo</a>
+      <a href="arcop-cls.html">ARCOP CLS</a>
+      <a href="chi-siamo.html">Chi siamo</a>
+      <a href="#contatti">Contatti</a>
+      <a href="#contatti" class="btn btn-yellow nav-cta-mobile">Richiedete un preventivo <svg><use href="#i-arrow"/></svg></a>
+    </nav>
+
+    <nav class="lang" aria-label="Lingua">
+      <a href="../index.html" lang="sl" hreflang="sl" aria-label="SL – Slovenščina">SL</a>
+      <a href="index.html" aria-current="true" lang="it" hreflang="it" aria-label="IT – Italiano">IT</a>
+      <a href="../en/index.html" lang="en" hreflang="en" aria-label="EN – English">EN</a>
+    </nav>
+    <a href="#contatti" class="btn btn-yellow header-cta">Richiedete un preventivo <svg><use href="#i-arrow"/></svg></a>
+    <button type="button" class="burger" id="burger" aria-label="Apri il menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<!-- naslovnica -->
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="facade"></div>
+    <div class="hero-glow"></div>
+  </div>
+
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">ARCOP CLS, impresa di pulizie di Capodistria</p>
+      <h1>Pulizia<br>professionale<br><span class="blue">con drone<br>in quota</span></h1>
+      <p class="lead">Puliamo facciate, tetti, impianti fotovoltaici ed edifici industriali. Il drone raggiunge superfici difficilmente accessibili da terra o con una scala.</p>
+      <div class="hero-actions">
+        <a href="#contatti" class="btn btn-yellow">Richiedete un preventivo <svg><use href="#i-arrow"/></svg></a>
+        <a href="servizi.html" class="btn btn-outline">I nostri servizi <svg><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+
+    <div class="hero-drone">
+      <div class="drone-stage">
+      <!-- slika, dokler se model ne naloži -->
+      <img class="drone-poster" src="../models/cleaning-drone-v3.webp" width="1206" height="969" alt="" fetchpriority="high" decoding="async">
+      <model-viewer id="heroDrone" tabindex="-1"
+        src="../models/cleaning-drone-v3.glb"
+        alt="Modello 3D del drone per la pulizia"
+        autoplay animation-name="HoverClean"
+        auto-rotate-delay="0" rotation-per-second="14deg"
+        interaction-prompt="none"
+        camera-orbit="35deg 74deg 2.65m" camera-target="0m -0.1m 0m" field-of-view="28.5deg"
+        environment-image="../models/studio.hdr" exposure="1.15"
+        shadow-intensity="0" loading="eager" reveal="auto">
+      </model-viewer>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <ul class="hero-features">
+      <li><svg><use href="#i-helmet"/></svg>Meno lavori in&nbsp;quota</li>
+      <li><svg><use href="#i-ladder"/></svg>Meno ponteggi e&nbsp;piattaforme</li>
+      <li><svg><use href="#i-checklist"/></svg>Sopralluogo prima dell’intervento</li>
+      <li><svg><use href="#i-calendar"/></svg>Nel settore dal&nbsp;2000</li>
+      <li><svg><use href="#i-pin"/></svg>Slovenia e&nbsp;Italia</li>
+    </ul>
+  </div>
+</section>
+
+<section class="statement" aria-label="Presentazione">
+  <div class="container">
+    <p class="statement-text" data-scroll-words>Il drone applica il detergente sulla superficie e poi la risciacqua con acqua. Scegliamo il detergente e la pressione dell’acqua in base al materiale e al grado di sporco, <span class="yellow">mentre l’operatore resta a&nbsp;terra.</span></p>
+  </div>
+</section>
+
+<!-- storitve -->
+<section class="section services" id="servizi">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title">I nostri <span class="blue">servizi</span></h2>
+      <a href="servizi.html" class="text-link">Tutti i servizi <svg><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="service-grid">
+      <a class="service-card" href="servizi.html#facciate">
+        <div class="service-head"><svg><use href="#i-building"/></svg><h3>Pulizia di facciate</h3></div>
+        <div class="service-media"><img src="../img/fasade.webp" width="1200" height="900" alt="Facciata di un condominio con balconi" loading="lazy" decoding="async"></div>
+      </a>
+      <a class="service-card" href="servizi.html#tetti">
+        <div class="service-head"><svg><use href="#i-roof"/></svg><h3>Pulizia di tetti</h3></div>
+        <div class="service-media"><img src="../img/strehe.webp" width="1200" height="900" alt="Tetto in laterizio con muschio tra le tegole" loading="lazy" decoding="async"></div>
+      </a>
+      <a class="service-card" href="servizi.html#impianti-fotovoltaici">
+        <div class="service-head"><svg><use href="#i-solar"/></svg><h3>Pulizia di impianti fotovoltaici</h3></div>
+        <div class="service-media"><img src="../img/soncne-elektrarne.webp" width="1200" height="900" alt="Pannelli fotovoltaici sul tetto di un edificio industriale" loading="lazy" decoding="async"></div>
+      </a>
+      <a class="service-card" href="servizi.html#pulizia-industriale">
+        <div class="service-head"><svg><use href="#i-factory"/></svg><h3>Pulizia industriale</h3></div>
+        <div class="service-media"><img src="../img/industrija.webp" width="1200" height="900" alt="Capannone industriale e silos in acciaio" loading="lazy" decoding="async"></div>
+      </a>
+      <a class="service-card" href="servizi.html#altre-superfici">
+        <div class="service-head"><svg><use href="#i-drone"/></svg><h3>Pulizia di altre superfici difficili da raggiungere</h3></div>
+        <div class="service-media"><img src="../img/tezko-dostopne-povrsine.webp" width="1200" height="900" alt="Alto edificio con facciata in vetro" loading="lazy" decoding="async"></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- zakaj dron -->
+<section class="section why">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title">Perché scegliere <span class="blue">la pulizia con&nbsp;drone?</span></h2>
+      <a href="vantaggi.html" class="text-link">Tutti i vantaggi <svg><use href="#i-arrow"/></svg></a>
+    </div>
+    <ul class="why-grid">
+      <li><svg><use href="#i-shield"/></svg><h3>Maggiore sicurezza</h3><p>L’operatore resta a terra: i lavori in quota si riducono.</p></li>
+      <li><svg><use href="#i-ladder"/></svg><h3>Meno lavori preparatori</h3><p>Sugli edifici idonei servono meno ponteggi e piattaforme aeree.</p></li>
+      <li><svg><use href="#i-clock"/></svg><h3>Esecuzione efficiente</h3><p>Puliamo grandi superfici senza spostare ponteggi o piattaforme.</p></li>
+      <li><svg><use href="#i-target"/></svg><h3>Facilità di accesso</h3><p>Il drone raggiunge alcuni punti di difficile accesso, ad esempio sopra le pensiline.</p></li>
+      <li><svg><use href="#i-drop"/></svg><h3>Procedimento su misura</h3><p>Adattiamo detergente, applicazione e risciacquo al materiale e al grado di sporco.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- oprema -->
+<section class="section gear" id="attrezzatura">
+  <figure class="gear-media">
+    <img src="../img/dron-pri-delu.webp?v=2" width="1200" height="1090" alt="Drone con lancia di lavaggio che risciacqua la parete di un capannone in lamiera" loading="lazy" decoding="async">
+    <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+      <source src="../video/dron-pri-delu.mp4?v=2" type="video/mp4" media="(min-width: 641px)">
+      <source src="../video/dron-pri-delu-mobilni.mp4?v=2" type="video/mp4">
+    </video>
+  </figure>
+  <div class="container gear-inner">
+    <div class="gear-copy">
+      <p class="kicker">La nostra attrezzatura</p>
+      <h2>DJI <span class="yellow">Matrice&nbsp;400</span></h2>
+      <p>Operiamo con il drone industriale DJI Matrice&nbsp;400. È stabile in volo, può trasportare attrezzature più pesanti e rileva gli ostacoli circostanti, mentre l’operatore lo pilota da&nbsp;terra.</p>
+      <ul class="checklist">
+        <li><svg><use href="#i-check"/></svg>Protezione IP55 contro polvere e acqua</li>
+        <li><svg><use href="#i-check"/></svg>Autonomia di volo fino a 59&nbsp;minuti</li>
+        <li><svg><use href="#i-check"/></svg>Carico utile fino a 6&nbsp;kg</li>
+        <li><svg><use href="#i-check"/></svg>Telecamere, LiDAR e radar per il rilevamento degli ostacoli</li>
+        <li><svg><use href="#i-check"/></svg>RTK per un posizionamento preciso</li>
+        <li><svg><use href="#i-check"/></svg>Lancia di lavaggio e tubo di alimentazione dell’acqua</li>
+      </ul>
+      <p class="gear-note">Dati tecnici dichiarati dal produttore. Con l’attrezzatura di lavaggio l’autonomia di volo è inferiore.</p>
+      <a href="metodo.html" class="btn btn-outline">Come si svolge la pulizia <svg><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- pred in po -->
+<section class="section results" id="prima-dopo">
+  <div class="container">
+    <h2 class="section-title">Prima <span class="yellow">e dopo</span></h2>
+    <p class="section-sub">Trascinate il cursore per confrontare la superficie prima e dopo la pulizia. Le immagini sono puramente illustrative.</p>
+    <div class="ba-grid">
+      <div class="ba">
+        <img src="../img/okna-po.webp" width="960" height="720" alt="Facciata in vetro pulita che riflette il cielo" loading="lazy" decoding="async">
+        <img class="ba-before" src="../img/okna-pred.webp" width="960" height="720" alt="Facciata in vetro con uno strato di polvere e tracce di pioggia" loading="lazy" decoding="async">
+        <span class="ba-tag ba-tag-l">Prima</span><span class="ba-tag ba-tag-r">Dopo</span>
+        <span class="ba-handle"></span>
+        <input type="range" min="0" max="100" value="50" aria-label="Prima e dopo: vetrate">
+      </div>
+      <div class="ba">
+        <img src="../img/soncne-elektrarne-po.webp" width="960" height="720" alt="Pannelli fotovoltaici puliti" loading="lazy" decoding="async">
+        <img class="ba-before" src="../img/soncne-elektrarne-pred.webp" width="960" height="720" alt="Pannelli fotovoltaici coperti di polvere" loading="lazy" decoding="async">
+        <span class="ba-tag ba-tag-l">Prima</span><span class="ba-tag ba-tag-r">Dopo</span>
+        <span class="ba-handle"></span>
+        <input type="range" min="0" max="100" value="50" aria-label="Prima e dopo: impianto fotovoltaico">
+      </div>
+      <div class="ba">
+        <img src="../img/streha-po.webp" width="960" height="720" alt="Tetto in laterizio dopo la pulizia" loading="lazy" decoding="async">
+        <img class="ba-before" src="../img/streha-pred.webp" width="960" height="720" alt="Tetto in laterizio con muschio e licheni" loading="lazy" decoding="async">
+        <span class="ba-tag ba-tag-l">Prima</span><span class="ba-tag ba-tag-r">Dopo</span>
+        <span class="ba-handle"></span>
+        <input type="range" min="0" max="100" value="50" aria-label="Prima e dopo: tetto">
+      </div>
+      <div class="ba">
+        <img src="../img/fasada-po.webp" width="960" height="720" alt="Facciata chiara dopo la pulizia" loading="lazy" decoding="async">
+        <img class="ba-before" src="../img/fasada-pred.webp" width="960" height="720" alt="Facciata con tracce scure di sporco" loading="lazy" decoding="async">
+        <span class="ba-tag ba-tag-l">Prima</span><span class="ba-tag ba-tag-r">Dopo</span>
+        <span class="ba-handle"></span>
+        <input type="range" min="0" max="100" value="50" aria-label="Prima e dopo: facciata">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- podstrani -->
+<section class="section overview" aria-label="Maggiori informazioni sulla pulizia con drone">
+  <div class="container">
+    <ul class="page-links">
+      <li><a href="vantaggi.html"><h2>Quando scegliere il drone?</h2><p>Quando il drone è la scelta giusta e quando è preferibile un altro metodo.</p><svg><use href="#i-arrow"/></svg></a></li>
+      <li><a href="metodo.html"><h2>Come si svolge la pulizia?</h2><p>Sopralluogo, preparazione, pulizia e controllo finale.</p><svg><use href="#i-arrow"/></svg></a></li>
+      <li><a href="arcop-cls.html"><h2>ARCOP CLS</h2><p>Pulizia di uffici, magazzini e capannoni, oltre a pulizie straordinarie.</p><svg><use href="#i-arrow"/></svg></a></li>
+      <li><a href="chi-siamo.html"><h2>Chi siamo</h2><p>Nel settore delle pulizie dal 2000, da poco anche con il drone.</p><svg><use href="#i-arrow"/></svg></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- kontakt -->
+<section class="section contact-wrap" id="contatti">
+  <div class="container contact-grid">
+    <div class="contact-info">
+      <h2 class="section-title">Avete bisogno di pulizie <span class="blue">in&nbsp;quota?</span></h2>
+      <p class="section-sub">Prepariamo il preventivo in base alle dimensioni dell’edificio, al tipo di superficie, al grado di sporco e alla complessità dell’intervento. Nel messaggio indicate la località e le dimensioni approssimative; all’e-&#8288;mail potete allegare anche una fotografia.</p>
+      <ul class="contact-list">
+        <li><svg><use href="#i-phone"/></svg><a href="tel:+38641739109">+386 41 739 109</a></li>
+        <li><svg><use href="#i-mail"/></svg><a href="mailto:arcopkoper@gmail.com">arcopkoper@gmail.com</a></li>
+        <li><svg><use href="#i-pin"/></svg><span><a href="https://www.google.com/maps/search/?api=1&amp;query=Razgledna%20ulica%2026%2C%206000%20Koper" target="_blank" rel="noopener">Razgledna ulica 26, 6000&nbsp;Koper/Capodistria, Slovenia</a><small>Area operativa: Slovenia e Italia</small></span></li>
+        <li><svg><use href="#i-clock"/></svg><span>Lunedì–venerdì, 8.00–17.00</span></li>
+      </ul>
+    </div>
+
+    <form class="contact-form" id="richiesta" novalidate>
+      <div class="field">
+        <label for="f-name">Nome e cognome</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required>
+        <span class="err" aria-live="polite"></span>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="f-email">E-mail</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required>
+          <span class="err" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label for="f-phone">Telefono <i>(facoltativo)</i></label>
+          <input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="con prefisso, es. +39 …">
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-service">Servizio</label>
+        <select id="f-service" name="service">
+          <optgroup label="Pulizia con drone">
+            <option data-key="facciate">Pulizia di facciate</option>
+            <option data-key="tetti">Pulizia di tetti</option>
+            <option data-key="impianti-fotovoltaici">Pulizia di impianti fotovoltaici</option>
+            <option data-key="pulizia-industriale">Pulizia industriale</option>
+            <option data-key="altre-superfici">Altre superfici difficili da raggiungere</option>
+          </optgroup>
+          <optgroup label="Altri servizi ARCOP CLS">
+            <option data-key="uffici-e-locali">Pulizia di uffici e locali aziendali</option>
+            <option data-key="pulizie-straordinarie">Pulizie straordinarie</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-msg">Messaggio</label>
+        <textarea id="f-msg" name="message" rows="4" required placeholder="Località e dimensioni dell’edificio, tipo di superficie, grado di sporco …"></textarea>
+        <span class="err" aria-live="polite"></span>
+      </div>
+      <button type="submit" class="btn btn-yellow btn-block">Inviate la richiesta</button>
+      <p class="form-note" id="formNote" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- noga -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a href="#top" class="logo" aria-label="Drone Cleaning Solutions – torna all’inizio">
+      <span class="logo-mark"><svg><use href="#i-drone"/></svg></span>
+      <span class="logo-text"><strong>DRONE</strong> <small>CLEANING <em>SOLUTIONS</em></small></span>
+    </a>
+    <div class="footer-company">
+      <p class="footer-tag">Pulizia con drone e pulizia di uffici e locali aziendali</p>
+      <p class="copy">ARCOP CLS, čiščenje in druge storitve, d.o.o.<br>N. registro imprese: 6770274000 · Partita IVA: SI13626469</p>
+      <p class="copy">© <span id="year">2026</span> ARCOP CLS, d.o.o. · Le immagini degli edifici sono a scopo illustrativo<span class="credit">by <a href="https://skrablweb.si/" target="_blank" rel="noopener">Skrablweb</a></span></p>
+    </div>
+    <nav class="footer-nav" aria-label="Pagine">
+      <a href="servizi.html">Servizi</a>
+      <a href="vantaggi.html">Vantaggi</a>
+      <a href="metodo.html">Metodo</a>
+      <a href="arcop-cls.html">ARCOP CLS</a>
+      <a href="chi-siamo.html">Chi siamo</a>
+      <a href="#contatti">Contatti</a>
+    </nav>
+    <!-- družbena omrežja
+    <div class="social">
+      <a href="#" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a>
+      <a href="#" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+      <a href="#" aria-label="TikTok"><svg><use href="#i-tt"/></svg></a>
+      <a href="#" aria-label="YouTube"><svg><use href="#i-yt"/></svg></a>
+      <a href="#" aria-label="LinkedIn"><svg><use href="#i-in"/></svg></a>
+    </div>
+    -->
+  </div>
+  <div class="info-bar">
+    <div class="container info-inner">
+      <div><svg><use href="#i-pin"/></svg><p><b>Indirizzo</b>Razgledna ulica 26, 6000&nbsp;Koper/Capodistria, Slovenia</p></div>
+      <div><svg><use href="#i-clock"/></svg><p><b>Orari</b>Lunedì–venerdì, 8.00–17.00</p></div>
+      <div><svg><use href="#i-phone"/></svg><p><b>Telefono</b><a href="tel:+38641739109">+386 41 739 109</a></p></div>
+      <div><svg><use href="#i-mail"/></svg><p><b>E-mail</b><a href="mailto:arcopkoper@gmail.com">arcopkoper@gmail.com</a></p></div>
+    </div>
+  </div>
+</footer>
+
+<script src="../script.js?v=5"></script>
+</body>
+</html>

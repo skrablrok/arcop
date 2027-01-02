@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How drone cleaning works | Drone Cleaning Solutions</title>
+  <meta name="description" content="Site survey, preparation, drone cleaning and final inspection. How to prepare the building and when we reschedule because of the weather.">
+  <link rel="alternate" hreflang="sl" href="https://skrablrok.github.io/arcop/postopek.html">
+  <link rel="alternate" hreflang="it" href="https://skrablrok.github.io/arcop/it/metodo.html">
+  <link rel="alternate" hreflang="en" href="https://skrablrok.github.io/arcop/en/process.html">
+  <link rel="alternate" hreflang="x-default" href="https://skrablrok.github.io/arcop/en/process.html">
+  <meta name="theme-color" content="#070d1a">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=4">
+  <!-- 3D model -->
+  <link rel="preconnect" href="https://ajax.googleapis.com" crossorigin>
+  <link rel="preload" href="../models/cleaning-drone-v3.glb" as="fetch" type="model/gltf-binary" crossorigin>
+  <link rel="preload" href="https://www.gstatic.com/draco/versioned/decoders/1.5.6/draco_wasm_wrapper.js" as="fetch" crossorigin>
+  <link rel="preload" href="https://www.gstatic.com/draco/versioned/decoders/1.5.6/draco_decoder.wasm" as="fetch" crossorigin>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+</head>
+<body>
+
+<!-- ikone -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-drone" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="10" cy="7" rx="8" ry="2.2"/><ellipse cx="54" cy="7" rx="8" ry="2.2"/>
+      <path d="M10 9v4h44V9"/><path d="M10 13l12 6M54 13l-12 6"/>
+      <rect x="22" y="15" width="20" height="9" rx="4"/>
+      <circle cx="32" cy="31" r="6"/><circle cx="32" cy="31" r="2" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="16" cy="16" r="12"/><path d="M16 9v7l5 3"/><path d="M16 4v2M16 26v2M4 16h2M26 16h2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A17 17 0 013 5a2 2 0 012-2z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></symbol>
+  </defs>
+</svg>
+
+<!-- glava -->
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a href="index.html" class="logo" aria-label="Drone Cleaning Solutions – home">
+      <span class="logo-mark"><svg><use href="#i-drone"/></svg></span>
+      <span class="logo-text"><strong>DRONE</strong> <small>CLEANING <em>SOLUTIONS</em></small></span>
+    </a>
+
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="benefits.html">Benefits</a>
+      <a href="process.html" class="active" aria-current="page">Process</a>
+      <a href="arcop-cls.html">ARCOP CLS</a>
+      <a href="about-us.html">About us</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="index.html#contact" class="btn btn-yellow nav-cta-mobile">Request a quote <svg><use href="#i-arrow"/></svg></a>
+    </nav>
+
+    <nav class="lang" aria-label="Language">
+      <a href="../postopek.html" lang="sl" hreflang="sl" aria-label="SL – Slovenščina">SL</a>
+      <a href="../it/metodo.html" lang="it" hreflang="it" aria-label="IT – Italiano">IT</a>
+      <a href="process.html" aria-current="true" lang="en" hreflang="en" aria-label="EN – English">EN</a>
+    </nav>
+    <a href="index.html#contact" class="btn btn-yellow header-cta">Request a quote <svg><use href="#i-arrow"/></svg></a>
+    <button type="button" class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<!-- naslov strani -->
+<section class="page-hero">
+  <img src="../img/glava-postopek.webp" width="1920" height="768" alt="" fetchpriority="high" decoding="async">
+  <div class="container">
+    <h1>How does the<br><span class="blue">cleaning work?</span></h1>
+    <p class="lead">Every project begins with a site survey and ends with an inspection of the completed work.</p>
+  </div>
+</section>
+
+<!-- postopek -->
+<section class="section equipment">
+  <div class="container equipment-inner">
+    <div class="equipment-visual">
+      <model-viewer id="equipDrone" tabindex="-1"
+        src="../models/cleaning-drone-v3.glb"
+        alt="3D model of the cleaning drone"
+        orientation="0deg 0deg 70deg" camera-orbit="35deg 74deg 2.65m" camera-target="0m -0.15m 0m" field-of-view="24deg"
+        environment-image="../models/studio.hdr" exposure="1.35"
+        interaction-prompt="none" loading="eager" reveal="auto">
+      </model-viewer>
+      <p class="equipment-caption">3D illustration of the DJI Matrice&nbsp;400 with washing equipment.</p>
+    </div>
+    <div class="equipment-copy">
+      <ol class="steps">
+        <li><h2>Site survey and surface assessment</h2><p>We examine the building, material, access and degree of soiling. On this basis, we prepare a quote.</p></li>
+        <li><h2>Preparation</h2><p>We select the cleaning agent, application method and washing settings. We set the date and define the area that must be kept clear during the work.</p></li>
+        <li><h2>Drone cleaning</h2><p>The drone applies the cleaning agent and rinses it off with water at a suitable pressure, where this method is appropriate for the surface.</p></li>
+        <li><h2>Final inspection</h2><p>We inspect the completed work and agree on any further steps.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- priprava in pogoji -->
+<section class="section prep">
+  <div class="container prep-grid">
+    <div>
+      <h2 class="section-title">How to prepare the building</h2>
+      <ul class="rows">
+        <li>Close all windows, balcony doors and roof windows.</li>
+        <li>Move vehicles and objects out of the area defined during the site survey.</li>
+        <li>Inform residents, employees or tenants of the date.</li>
+        <li>Tell us about any cracks, leaks or other known damage.</li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="section-title">What determines the date</h2>
+      <dl class="spec">
+        <div><dt>Weather</dt><dd>We reschedule in strong wind, rain or frost.</dd></div>
+        <div><dt>Safety</dt><dd>The area beneath the drone must be clear. If it cannot be closed off, we find another date or cleaning method.</dd></div>
+        <div><dt>Regulations</dt><dd>In some places, for example near airports, flying is restricted or prohibited. We check this before confirming the date.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- povpraševanje -->
+<section class="cta-band">
+  <div class="container cta-inner">
+    <div>
+      <h2>Arrange a site survey</h2>
+      <p>Call us or send an enquiry and we will set a date.</p>
+    </div>
+    <div class="cta-actions">
+      <a href="index.html#contact" class="btn btn-yellow">Send an enquiry <svg><use href="#i-arrow"/></svg></a>
+      <a href="tel:+38641739109" class="btn btn-outline"><svg><use href="#i-phone"/></svg> +386 41 739 109</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- noga -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a href="#top" class="logo" aria-label="Drone Cleaning Solutions – back to top">
+      <span class="logo-mark"><svg><use href="#i-drone"/></svg></span>
+      <span class="logo-text"><strong>DRONE</strong> <small>CLEANING <em>SOLUTIONS</em></small></span>
+    </a>
+    <div class="footer-company">
+      <p class="footer-tag">Drone cleaning and commercial cleaning</p>
+      <p class="copy">ARCOP CLS, čiščenje in druge storitve, d.o.o.<br>Company reg. no.: 6770274000 · VAT ID: SI13626469</p>
+      <p class="copy">© <span id="year">2026</span> ARCOP CLS, d.o.o. · Images of buildings are for illustration only<span class="credit">by <a href="https://skrablweb.si/" target="_blank" rel="noopener">Skrablweb</a></span></p>
+    </div>
+    <nav class="footer-nav" aria-label="Pages">
+      <a href="services.html">Services</a>
+      <a href="benefits.html">Benefits</a>
+      <a href="process.html">Process</a>
+      <a href="arcop-cls.html">ARCOP CLS</a>
+      <a href="about-us.html">About us</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+  <div class="info-bar">
+    <div class="container info-inner">
+      <div><svg><use href="#i-pin"/></svg><p><b>Address</b>Razgledna ulica 26, 6000&nbsp;Koper, Slovenia</p></div>
+      <div><svg><use href="#i-clock"/></svg><p><b>Opening hours</b>Monday–Friday, 8:00–17:00</p></div>
+      <div><svg><use href="#i-phone"/></svg><p><b>Phone</b><a href="tel:+38641739109">+386 41 739 109</a></p></div>
+      <div><svg><use href="#i-mail"/></svg><p><b>Email</b><a href="mailto:arcopkoper@gmail.com">arcopkoper@gmail.com</a></p></div>
+    </div>
+  </div>
+</footer>
+
+<script src="../script.js?v=5"></script>
+</body>
+</html>

@@ -2,23 +2,51 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
+  // besedila, ki jih izpiše skripta
+  const t = {
+    sl: {
+      open: 'Odpri meni', close: 'Zapri meni',
+      name: 'Vpišite ime in priimek.',
+      email: 'Vpišite e-pošto v obliki ime@domena.si.',
+      message: 'Na kratko opišite objekt in želeno storitev.',
+      fields: ['Ime', 'E-pošta', 'Telefon', 'Storitev'], subject: 'Povpraševanje',
+      ready: mail => `Povpraševanje je pripravljeno v vašem e-poštnem programu, tam ga le še pošljite. Če se program ni odprl, pišite na ${mail} ali pokličite 041 739 109.`
+    },
+    it: {
+      open: 'Apri il menu', close: 'Chiudi il menu',
+      name: 'Inserite nome e cognome.',
+      email: 'Inserite un indirizzo e-mail nel formato nome@dominio.it.',
+      message: 'Descrivete brevemente l’edificio e il servizio richiesto.',
+      fields: ['Nome', 'E-mail', 'Telefono', 'Servizio'], subject: 'Richiesta di preventivo',
+      ready: mail => `La richiesta è pronta nel vostro programma di posta elettronica: non resta che inviarla. Se il programma non si è aperto, scrivete ad ${mail} o chiamate il numero +386 41 739 109.`
+    },
+    en: {
+      open: 'Open menu', close: 'Close menu',
+      name: 'Please enter your full name.',
+      email: 'Please enter an email address in the format name@domain.com.',
+      message: 'Please briefly describe the building and the service you require.',
+      fields: ['Name', 'Email', 'Phone', 'Service'], subject: 'Enquiry',
+      ready: mail => `Your enquiry is ready in your email program; you only need to send it. If the program did not open, please write to ${mail} or call +386 41 739 109.`
+    }
+  }[document.documentElement.lang];
+
   // mobilni meni
   const burger = $('#burger');
   const nav = $('#mainNav');
   const setMenu = (open) => {
     nav.classList.toggle('open', open);
     burger.setAttribute('aria-expanded', String(open));
-    burger.setAttribute('aria-label', open ? 'Zapri meni' : 'Odpri meni');
+    burger.setAttribute('aria-label', open ? t.close : t.open);
   };
   burger.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
   $$('a', nav).forEach(a => a.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); burger.focus(); } });
 
   // aktivna povezava v meniju
-  const contact = $('#kontakt');
+  const contact = $('.contact-wrap');
   if (contact) {
     const links = $$('.main-nav a:not(.btn)');
-    const homeLink = links[0], contactLink = links.find(a => a.getAttribute('href') === '#kontakt');
+    const homeLink = links[0], contactLink = links.find(a => a.getAttribute('href') === '#' + contact.id);
     let spyTick = false;
     const spy = () => {
       spyTick = false;
@@ -39,14 +67,14 @@
   });
 
   // obrazec odpre e-poštni program
-  const form = $('#povprasevanje');
+  const form = $('.contact-form');
   if (form) {
     const note = $('#formNote');
     const mailTo = $('.contact-list a[href^="mailto:"]').getAttribute('href');
     const rules = {
-      name: v => v.trim().length >= 2 || 'Vpišite ime in priimek.',
-      email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) || 'Vpišite e-pošto v obliki ime@domena.si.',
-      message: v => v.trim().length >= 5 || 'Na kratko opišite objekt in želeno storitev.'
+      name: v => v.trim().length >= 2 || t.name,
+      email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) || t.email,
+      message: v => v.trim().length >= 5 || t.message
     };
     const check = (input) => {
       const rule = rules[input.name];
@@ -72,13 +100,15 @@
       const firstBad = inputs[results.indexOf(false)];
       if (firstBad) { firstBad.focus(); return; }
       const f = form.elements;
-      const body = `Ime: ${f.name.value}\nE-pošta: ${f.email.value}\nTelefon: ${f.phone.value || '-'}\nStoritev: ${f.service.value}\n\n${f.message.value}`;
-      window.location.href = `${mailTo}?subject=${encodeURIComponent('Povpraševanje: ' + f.service.value)}&body=${encodeURIComponent(body)}`;
-      note.textContent = `Povpraševanje je pripravljeno v vašem e-poštnem programu, tam ga le še pošljite. Če se program ni odprl, pišite na ${mailTo.replace('mailto:', '')} ali pokličite 041 739 109.`;
+      const values = [f.name.value, f.email.value, f.phone.value || '-', f.service.value];
+      const body = `${t.fields.map((label, i) => `${label}: ${values[i]}`).join('\n')}\n\n${f.message.value}`;
+      window.location.href = `${mailTo}?subject=${encodeURIComponent(`${t.subject}: ${f.service.value}`)}&body=${encodeURIComponent(body)}`;
+      note.textContent = t.ready(mailTo.replace('mailto:', ''));
     });
 
-    // ?storitev=... vnaprej izbere storitev
-    const wanted = new URLSearchParams(location.search).get('storitev');
+    // ?storitev=... (?servizio=..., ?service=...) vnaprej izbere storitev
+    const query = new URLSearchParams(location.search);
+    const wanted = query.get('storitev') || query.get('servizio') || query.get('service');
     const option = wanted && [...form.elements.service.options].find(o => o.dataset.key === wanted);
     if (option) option.selected = true;
   }
